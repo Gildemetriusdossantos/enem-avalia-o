@@ -1,0 +1,7 @@
+<script>
+document.addEventListener("keydown", function(e) {
+if (e.ctrlKey && (e.key === 'c' || e.key === 'u')) {
+e.preventDefault();
+}
+});
+</script>

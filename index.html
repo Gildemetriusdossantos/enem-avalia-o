@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Simulado ENEM Inteligente</title>
+<style>
+body { font-family: Arial; background:#0f172a; color:white; padding:20px; }
+.card { background:#1e293b; padding:20px; border-radius:10px; margin-bottom:20px; }
+button { padding:10px; margin-top:10px; cursor:pointer; }
+.correct { color: #22c55e; }
+.wrong { color: #ef4444; }
+</style>
+</head>
+
+<body>
+
+<h1>🧠 Simulado ENEM com IA</h1>
+
+<div id="quiz"></div>
+
+<script>
+
+const perguntas = [
+{
+pergunta: "Qual característica do carvão ativado explica sua eficiência?",
+opcoes: ["Massa","Dureza","Densidade","Superfície"],
+correta: 3,
+explicacao: "O carvão ativado possui enorme área superficial, permitindo maior adsorção de impurezas."
+},
+{
+pergunta: "Qual processo transfere calor sem meio material?",
+opcoes: ["Reflexão","Refração","Irradiação","Convecção"],
+correta: 2,
+explicacao: "A irradiação ocorre por ondas eletromagnéticas e não precisa de meio físico."
+},
+{
+pergunta: "Na fotossíntese, quem substitui o H2S?",
+opcoes: ["ATP","NADPH","Oxigênio","Água"],
+correta: 3,
+explicacao: "A água fornece elétrons na fotossíntese oxigênica."
+}
+];
+
+let html = "";
+
+perguntas.forEach((q, i) => {
+html += `
+<div class="card">
+<h3>${q.pergunta}</h3>
+${q.opcoes.map((op, j) => 
+`<button onclick="responder(${i}, ${j})">${op}</button><br>`
+).join("")}
+<p id="resposta${i}"></p>
+</div>
+`;
+});
+
+document.getElementById("quiz").innerHTML = html;
+
+function responder(i, j){
+const q = perguntas[i];
+const el = document.getElementById("resposta"+i);
+
+if(j === q.correta){
+el.innerHTML = "✅ Correto!<br>" + q.explicacao;
+el.className = "correct";
+}else{
+el.innerHTML = "❌ Errado!<br>" + q.explicacao;
+el.className = "wrong";
+}
+}
+
+</script>
+
+</body>
+</html>

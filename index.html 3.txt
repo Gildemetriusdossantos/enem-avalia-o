@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENEM 2025 Linguagens</title>
+
+<style>
+body{font-family:Arial;background:#eef;margin:0}
+header{background:#0d47a1;color:#fff;padding:15px;text-align:center}
+.container{max-width:900px;margin:auto;padding:15px}
+.card{background:#fff;padding:15px;border-radius:10px;margin-bottom:15px}
+button{padding:10px;margin:5px;border:none;border-radius:6px;background:#3949ab;color:#fff;cursor:pointer}
+.topbar{display:flex;justify-content:space-between;margin-bottom:10px;font-weight:bold}
+img{width:100%;border-radius:8px}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>ENEM 2025 - Linguagens</h1>
+</header>
+
+<div class="container">
+
+<div class="topbar">
+<span id="score">Pontos: 0</span>
+<span id="timer">05:00:00</span>
+</div>
+
+<div id="quiz"></div>
+
+</div>
+
+<script>
+
+// GABARITO REAL
+const GABARITO = {
+1:"D",2:"D",3:"A",4:"D",5:"E",6:"E",7:"D",8:"C",9:"C",10:"E",
+11:"B",12:"E",13:"B",14:"C",15:"E",16:"C",17:"A",18:"E",19:"B",20:"C",
+21:"A",22:"E",23:"C",24:"C",25:"E",26:"D",27:"B",28:"A",29:"B",30:"A",
+31:"B",32:"D",33:"E",34:"B",35:"B",36:"C",37:"B",38:"A",39:"A",40:"B",
+41:"D",42:"D",43:"C",44:"C",45:"A"
+};
+
+let q=1;
+let score=0;
+
+// RENDER
+function render(){
+document.getElementById("quiz").innerHTML = `
+<div class="card">
+<h3>Questão ${q}</h3>
+<img src="img/q${q}.jpg">
+<br>
+${["A","B","C","D","E"].map(op =>
+`<button onclick="responder('${op}')">${op}</button>`
+).join("")}
+<p id="exp"></p>
+</div>
+`;
+}
+
+// RESPONDER
+function responder(op){
+let correta = GABARITO[q];
+
+if(op===correta){
+score++;
+mostrar(true,correta);
+}else{
+mostrar(false,correta);
+}
+
+document.getElementById("score").innerText=`Pontos: ${score}`;
+}
+
+// EXPLICAÇÃO
+function mostrar(acerto,correta){
+document.getElementById("exp").innerHTML = `
+<p style="color:${acerto?'green':'red'}">
+${acerto?'✅ Correto':'❌ Errado'}<br>
+Resposta: ${correta}<br>
+Interpretação textual: identificar ideia central e intenção.
+</p>
+<button onclick="proxima()">Próxima</button>
+`;
+}
+
+// PRÓXIMA
+function proxima(){
+q++;
+if(q>45){
+document.getElementById("quiz").innerHTML = `
+<div class="card">
+<h2>Resultado</h2>
+<p>${score} / 45</p>
+</div>`;
+}else{
+render();
+}
+}
+
+// TIMER
+let tempo = 5*60*60;
+setInterval(()=>{
+tempo--;
+let h = String(Math.floor(tempo/3600)).padStart(2,'0');
+let m = String(Math.floor((tempo%3600)/60)).padStart(2,'0');
+let s = String(tempo%60).padStart(2,'0');
+document.getElementById("timer").innerText=`${h}:${m}:${s}`;
+},1000);
+
+render();
+
+</script>
+
+</body>
+</html>
